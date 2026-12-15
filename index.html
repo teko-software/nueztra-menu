@@ -26,12 +26,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Allura&family=Tilt+Neon&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="css/tokens.css?v=1.2.7">
-<link rel="stylesheet" href="css/base.css?v=1.2.7">
-<link rel="stylesheet" href="css/layout.css?v=1.2.7">
-<link rel="stylesheet" href="css/components.css?v=1.2.7">
-<link rel="stylesheet" href="css/animations.css?v=1.2.7">
-<link rel="stylesheet" href="css/nueztra.css?v=1.2.7">
+<link rel="stylesheet" href="css/tokens.css?v=1.2.14">
+<link rel="stylesheet" href="css/base.css?v=1.2.14">
+<link rel="stylesheet" href="css/layout.css?v=1.2.14">
+<link rel="stylesheet" href="css/components.css?v=1.2.14">
+<link rel="stylesheet" href="css/animations.css?v=1.2.14">
+<link rel="stylesheet" href="css/nueztra.css?v=1.2.14">
 
 <script type="application/ld+json">
 {
@@ -106,7 +106,7 @@
 <!-- HEADER -->
 <header class="nav" id="nav">
   <a href="#inicio" class="nav__brand" aria-label="Nueztra Pastelería Artesanal, ir al inicio">
-    <img src="img/nueztra-logo-redondo.png" data-light="img/nueztra-logo-redondo.png" data-dark="img/nueztra-logo-redondo.png" alt="Nueztra Pastelería Artesanal" width="62" height="62">
+    <img src="img/nueztra-logo-redondo.png?v=2" data-light="img/nueztra-logo-redondo.png?v=2" data-dark="img/nueztra-logo-redondo.png?v=2" alt="Nueztra Pastelería Artesanal" width="62" height="62">
   </a>
   <nav class="nav__links" id="navLinks" aria-label="Secciones">
     <a href="#antojos">Destacados</a>
@@ -131,9 +131,6 @@
 <section class="hero" id="inicio" aria-label="Bienvenida">
   <div class="hero__bg"><picture><source media="(max-width: 900px)" srcset="img/hero-movil.jpg"><img src="img/hero.jpg" alt="" fetchpriority="high" decoding="async"></picture></div>
   <div class="hero__glow" aria-hidden="true"></div>
-  <svg class="bean mz bean--h2" data-speed=".18" aria-hidden="true"><use href="#i-muerdago"></use></svg>
-  <!-- Muérdago colgando, con su moñito: se hamaca despacio -->
-  <div class="hang" aria-hidden="true"><svg class="hang__bow"><use href="#i-mono"></use></svg><svg class="hang__mz"><use href="#i-muerdago"></use></svg></div>
   <div class="hero__inner">
     <div class="hero__copy">
       <p class="eyebrow eyebrow--light hero__eyebrow"><span class="js-status status status--hero"><i aria-hidden="true"></i><b>—</b></span> Pastelería artesanal · Oberá</p>
@@ -141,7 +138,7 @@
       <p class="hero__lead">Tortas personalizadas, mesas dulces para casamientos y cumples, y desayunos para regalar. Elegí lo que quieras, armá tu pedido y mandalo por WhatsApp.</p>
       <div class="hero__cta">
         <a href="#menu" class="btn btn--light">Ver la carta <svg class="icon" aria-hidden="true"><use href="#i-chev"></use></svg></a>
-        <a href="#" class="btn btn--ghost js-wa"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg>Pedir por WhatsApp</a>
+        <a href="#" class="btn btn--ghost js-wa"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg><span><span class="hide-sm">Pedir por </span>WhatsApp</span></a>
       </div>
       <ul class="hero__facts">
         <li><b>Todos los días</b><span>8:00–12:30 · 16:30–21:30</span></li>
@@ -154,7 +151,7 @@
   <p class="neon" aria-hidden="true"><span>Cafecito</span><span>y chisme</span></p>
   <div class="seal hero__seal" aria-hidden="true">
     <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#circ">PASTELERÍA ARTESANAL · OBERÁ · MISIONES ·</textPath></text></svg>
-    <img class="seal__logo" src="img/nueztra-logo-redondo.png" alt="">
+    <img class="seal__logo" src="img/nueztra-logo-redondo.png?v=2" alt="">
   </div>
   <a href="#antojos" class="hero__scroll" aria-label="Bajar a los destacados">
     <!-- Computadora: mouse con la ruedita -->
@@ -194,6 +191,7 @@
 
 <!-- CARTA -->
 <section class="section section--menu" id="menu" aria-labelledby="t-menu">
+  <svg class="bean mz bean--m1" aria-hidden="true"><use href="#i-muerdago"></use></svg>
   <div class="section__head">
     <p class="eyebrow reveal">Nuestro catálogo</p>
     <h2 id="t-menu" data-split>Tortas <em>& más</em></h2>
@@ -310,6 +308,7 @@
 
 <!-- INSTAGRAM -->
 <section class="section" id="instagram" aria-labelledby="t-ig">
+  <svg class="bean mz bean--i1" data-speed="-.06" aria-hidden="true"><use href="#i-muerdago"></use></svg>
   <div class="section__head">
     <p class="eyebrow reveal">@nueztra.pasteleria</p>
     <h2 id="t-ig" data-split>Seguinos en <em>Instagram</em></h2>
@@ -327,7 +326,7 @@
 <!-- VISITANOS -->
 <section class="visit" id="visitanos" aria-labelledby="t-visit">
   <div class="visit__card reveal reveal--left">
-    <img class="visit__logo" src="img/nueztra-logo.png?v=3" alt="" loading="lazy">
+    <img class="visit__logo" src="img/nueztra-logo.png?v=4" alt="" loading="lazy">
     <h2 id="t-visit">Te esperamos <em>todos los días</em></h2>
     <ul class="visit__info">
       <li><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg><span>Dirección</span><a class="js-maps" href="#" target="_blank" rel="noopener">Gobernador Barreyro 924, Oberá, Misiones</a></li>
@@ -372,7 +371,7 @@
 
 <footer class="footer">
   <svg class="wave wave--footer" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0v40c160 30 320 40 480 20s320-50 480-30 320 50 480 30V0Z"/></svg>
-  <div class="footer__brand"><svg class="mz mz--l" aria-hidden="true"><use href="#i-muerdago"></use></svg><img src="img/nueztra-logo-redondo.png" alt="Nueztra Pastelería Artesanal" loading="lazy"><svg class="mz mz--r" aria-hidden="true"><use href="#i-muerdago"></use></svg></div>
+  <div class="footer__brand"><svg class="mz mz--l" aria-hidden="true"><use href="#i-muerdago"></use></svg><img src="img/nueztra-logo-redondo.png?v=2" alt="Nueztra Pastelería Artesanal" loading="lazy"><svg class="mz mz--r" aria-hidden="true"><use href="#i-muerdago"></use></svg></div>
   <p class="footer__quote">“De lo dulce nos encargamos nosotros.”</p>
   <nav class="footer__links" aria-label="Redes">
     <a class="js-ig" href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"></use></svg></a>
@@ -436,7 +435,7 @@
 
     <div class="drawer__empty">
       <div class="drawer__cup" aria-hidden="true">
-        <img src="img/nueztra-logo.png?v=3" alt="">
+        <img src="img/nueztra-logo.png?v=4" alt="">
       </div>
       <p>Tu pedido está vacío.<br>¿Algo dulce para hoy?</p>
       <button type="button" class="btn btn--dark" data-close-cart data-goto="#menu">Ver la carta</button>
@@ -493,21 +492,21 @@
 <noscript><p class="noscript">Para armar tu pedido necesitás tener JavaScript activado. También podés escribirnos al WhatsApp 3755 260041.</p></noscript>
 
 <!-- Datos → núcleo → interfaz → arranque -->
-<script src="js/data/menu.js?v=1.2.7" defer></script>
-<script src="js/core/utils.js?v=1.2.7" defer></script>
-<script src="js/core/catalog.js?v=1.2.7" defer></script>
-<script src="js/core/cart.js?v=1.2.7" defer></script>
-<script src="js/core/order.js?v=1.2.7" defer></script>
-<script src="js/core/schedule.js?v=1.2.7" defer></script>
-<script src="js/ui/dom.js?v=1.2.7" defer></script>
-<script src="js/ui/render.js?v=1.2.7" defer></script>
-<script src="js/ui/effects.js?v=1.2.7" defer></script>
-<script src="js/ui/waves.js?v=1.2.7" defer></script>
-<script src="js/ui/nav.js?v=1.2.7" defer></script>
-<script src="js/ui/menu-filter.js?v=1.2.7" defer></script>
-<script src="js/ui/order-ui.js?v=1.2.7" defer></script>
-<script src="js/ui/reservations.js?v=1.2.7" defer></script>
-<script src="js/app.js?v=1.2.7" defer></script>
-<script src="js/ui/garland.js?v=1.2.7" defer></script>
+<script src="js/data/menu.js?v=1.2.14" defer></script>
+<script src="js/core/utils.js?v=1.2.14" defer></script>
+<script src="js/core/catalog.js?v=1.2.14" defer></script>
+<script src="js/core/cart.js?v=1.2.14" defer></script>
+<script src="js/core/order.js?v=1.2.14" defer></script>
+<script src="js/core/schedule.js?v=1.2.14" defer></script>
+<script src="js/ui/dom.js?v=1.2.14" defer></script>
+<script src="js/ui/render.js?v=1.2.14" defer></script>
+<script src="js/ui/effects.js?v=1.2.14" defer></script>
+<script src="js/ui/waves.js?v=1.2.14" defer></script>
+<script src="js/ui/nav.js?v=1.2.14" defer></script>
+<script src="js/ui/menu-filter.js?v=1.2.14" defer></script>
+<script src="js/ui/order-ui.js?v=1.2.14" defer></script>
+<script src="js/ui/reservations.js?v=1.2.14" defer></script>
+<script src="js/app.js?v=1.2.14" defer></script>
+<script src="js/ui/garland.js?v=1.2.14" defer></script>
 </body>
 </html>

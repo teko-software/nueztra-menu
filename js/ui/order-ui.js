@@ -66,7 +66,7 @@
       if (!current) return;
       $("#mMedia").innerHTML = current.img
         ? R.image(current.img, R.displayName(current), { eager: true })
-        : `<div class="ph"><img src="img/nueztra-logo.png?v=2" alt=""></div>`;
+        : `<div class="ph"><img src="img/nueztra-logo.png?v=4" alt=""></div>`;
       $("#mCat").textContent = current.category;
       $("#mTitle").textContent = R.displayName(current);
       $("#mDesc").textContent = current.desc || "";

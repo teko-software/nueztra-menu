@@ -149,7 +149,7 @@
   }
 
   function cartLine(line, index, p) {
-    const media = p.img ? image(p.img, "") : `<img class="mono" src="img/nueztra-logo.png?v=2" alt="">`;
+    const media = p.img ? image(p.img, "") : `<img class="mono" src="img/nueztra-logo.png?v=4" alt="">`;
     return `
       <li class="ci" data-index="${index}">
         <div class="ci__img">${media}</div>
