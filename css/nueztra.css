@@ -1,0 +1,377 @@
+/* =========================================================
+   Ajustes propios de Nueztra sobre el motor de Coffee Break
+   ========================================================= */
+
+/* Logo: medallón redondo crema con el logo navideño adentro (img/nueztra-logo-redondo.png).
+   Va como imagen ya redonda porque un <img> con border-radius y padding recorta el logo. */
+.nav__brand img,
+.footer__brand img,
+.seal__logo {
+  border-radius: 50%;
+  box-shadow: 0 6px 18px -8px rgba(0, 0, 0, .45);
+  object-fit: contain;
+}
+.nav__brand img { width: 62px; height: 62px; }
+.nav.is-solid .nav__brand img { width: 50px; height: 50px; }
+.footer__brand img { width: 132px; height: 132px; margin: 0; }
+.visit__logo { width: 110px; }
+
+/* Sello del hero con el logo en el centro */
+.seal__logo { position: relative; width: 66%; height: 66%; }
+
+/* Títulos: la palabra destacada en la serif itálica de los flyers */
+h1 em, h2 em { color: inherit; }
+.section:not(.section--dark) h2 em,
+.visit h2 em { color: var(--mocha); }
+.hero h1 { letter-spacing: -.01em; }
+
+/* Acentos en cursiva (como el "Catálogo" de su carta de tortas) */
+.party h3 em { font-size: 1.45em; line-height: .8; font-weight: 400; }
+/* Firma de la frase: Jost espaciada entre dos filetes finos (antes iba en cursiva Allura) */
+.quote footer { display: inline-flex; align-items: center; gap: 16px; margin-top: 26px; font-family: var(--f-wide); font-weight: 500; font-size: .74rem; letter-spacing: .34em; text-transform: uppercase; color: var(--arena); }
+.quote footer::before, .quote footer::after { content: ""; width: 38px; height: 1px; background: currentColor; opacity: .6; }
+/* Frase del pie: la serif itálica de sus flyers (antes iba en cursiva Allura) */
+.footer__quote { font-family: var(--f-serif); font-style: italic; font-weight: 500; font-size: clamp(1.05rem, 1.5vw, 1.22rem); letter-spacing: .01em; line-height: 1.35; max-width: 34ch; margin: 0 auto; }
+.eyebrow { letter-spacing: .26em; }
+
+/* "Consultá": productos sin precio publicado */
+.price.is-ask,
+.feat__price.is-ask { font-family: var(--f-serif); font-style: italic; font-weight: 500; }
+.add--ask { background: var(--arena); color: var(--mocha); }
+.add--ask:hover { background: var(--mocha); color: var(--white); }
+.add--ask:hover .icon { transform: none; }
+.row .add--ask .icon { width: 17px; height: 17px; }
+
+/* Ficha: selector de tamaño y modo consulta */
+.seg--sizes { grid-template-columns: 1fr 1fr; margin: 4px 0 16px; border: 0; }
+.seg--sizes legend { grid-column: 1 / -1; padding: 4px 6px 2px; }
+.seg--sizes span { line-height: 1.25; }
+.seg--sizes small { display: block; margin-top: 2px; font-size: .92rem; }
+.modal.is-ask .qty,
+.modal.is-ask .modal__note { display: none; }
+
+/* Pedido: total simple (no hay descuento por efectivo publicado) */
+.totals--step1 { margin: 0 0 14px; }
+.drawer__hint { margin: -6px 0 14px; font-size: .8rem; color: var(--ink-soft); text-align: center; }
+.drawer__cup { padding-top: 0; width: 130px; }
+.drawer__cup img { opacity: .9; }
+
+/* Desayunos: las fotos vienen de flyers verticales */
+.combo__img img { object-position: center 30%; }
+
+/* ---------- Muérdagos navideños (como la corona del logo) ---------- */
+/* Ramitas sueltas: se mecen despacio desde las bolitas */
+.bean.mz { width: 52px; height: 54px; opacity: .9; color: inherit; }
+.bean--h2.mz { width: 40px; height: 42px; opacity: .75; --mz-hoja: #A9B8A4; --mz-baya: #C4475A; }
+.bean--a2.mz { width: 38px; height: 40px; }
+.mz { transform-origin: 50% 90%; animation: mzSway 5.5s ease-in-out infinite; }
+.bean--a2.mz, .mz--r { animation-delay: -2.4s; animation-duration: 6.5s; }
+@keyframes mzSway { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+
+/* Muérdago colgando en la portada, con moñito vino */
+.hang {
+  position: absolute; z-index: 1; top: 84px; left: 38%; width: 74px;
+  display: flex; flex-direction: column; align-items: center;
+  transform-origin: 50% 0; animation: hangSwing 4.8s ease-in-out infinite; pointer-events: none;
+}
+.hang::before { content: ""; width: 1.5px; height: 80px; background: linear-gradient(rgba(233, 220, 201, 0), rgba(233, 220, 201, .7)); }
+.hang__bow { width: 52px; height: 32px; margin-top: -6px; color: #C8302C; filter: drop-shadow(0 2px 2px rgba(0,0,0,.25)); position: relative; z-index: 1; }
+.hang__mz { width: 74px; height: 76px; margin-top: -12px; rotate: 180deg; --mz-hoja: #A9B8A4; --mz-baya: #C4475A; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35)); }
+@keyframes hangSwing { 0%, 100% { transform: rotate(5deg); } 50% { transform: rotate(-5deg); } }
+html:not(.is-loaded) .hang { translate: 0 -110%; }
+.is-loaded .hang { transition: translate 1.4s var(--spring) .9s; }
+
+/* Separadores de la cinta de productos */
+.marquee i { display: grid; place-items: center; animation: none; }
+.marquee i svg { width: 26px; height: 27px; --mz-hoja: #A9B8A4; --mz-baya: #C4475A; transform-origin: 50% 90%; animation: mzSway 3.2s ease-in-out infinite; }
+.marquee i:nth-of-type(even) svg { animation-delay: -1.6s; }
+
+/* Pie: una ramita a cada lado del logo */
+.footer__brand { display: flex; justify-content: center; align-items: flex-end; gap: 6px; margin: 0 auto 20px; }
+.footer__brand .mz { width: 58px; height: 60px; --mz-hoja: #A9B8A4; --mz-baya: #C4475A; margin-bottom: 4px; }
+.footer__brand .mz--l { scale: -1 1; }
+
+@media (max-width: 900px) {
+  .hang { top: 0; left: calc(50% - 26px); width: 52px; }
+  .hang::before { height: 58px; }
+  .hang__mz { width: 52px; height: 54px; }
+  .hang__bow { width: 40px; height: 25px; }
+}
+
+/* ---------- Neón «Cafecito y chisme» (el cartel amarillo de la pared de ladrillo del local) ---------- */
+.neon {
+  position: absolute; z-index: 1; right: clamp(24px, 3.2vw, 64px); top: 14%;
+  display: flex; flex-direction: column; align-items: center;
+  font-family: "Tilt Neon", var(--f-sans); text-transform: uppercase;
+  font-size: clamp(2rem, 3.3vw, 3.2rem); line-height: 1; letter-spacing: .02em;
+  color: #FFF4C2; rotate: -5deg; pointer-events: none;
+  --glow: 0 0 2px #FFFBE6, 0 0 6px #FFE45C, 0 0 14px #FFD02A, 0 0 30px #F5B400, 0 0 56px rgba(245, 180, 0, .55);
+  text-shadow: var(--glow);
+}
+.neon span + span { margin-top: .08em; }
+/* Antes de que cargue la página, el neón está apagado */
+html:not(.is-loaded) .neon { color: rgba(255, 244, 194, .18); text-shadow: none; }
+/* Se enciende con un par de parpadeos, como un neón de verdad, y cada tanto "titila" */
+.is-loaded .neon { animation: neonOn 1.6s steps(1, end) 1.3s both, neonBuzz 9s steps(1, end) 4s infinite; }
+@keyframes neonOn {
+  0%, 12%, 30%, 46% { color: rgba(255, 244, 194, .25); text-shadow: none; }
+  6%, 22%, 38%, 100% { color: #FFF4C2; text-shadow: var(--glow); }
+}
+@keyframes neonBuzz {
+  0%, 93%, 96%, 100% { opacity: 1; }
+  94%, 97% { opacity: .55; }
+}
+@media (max-width: 900px) {
+  .neon { right: 18px; top: 112px; font-size: 1.55rem; rotate: -6deg; }
+}
+@media (max-width: 380px) {
+  .neon { font-size: 1.3rem; right: 12px; }
+}
+
+/* Portada: la casita de jengibre en su vitrina, a la derecha; arriba se ve el neón real del local */
+.hero__bg picture { display: block; width: 100%; height: 100%; }
+.hero__bg img { object-position: 100% 50%; }
+/* Degradé bordó más intenso a la izquierda: tapa el borde de la foto y deja la casita en el espacio libre */
+@media (min-width: 901px) {
+  .hero__bg::after {
+    background:
+      linear-gradient(180deg, rgba(62, 15, 24, .5) 0%, rgba(62, 15, 24, 0) 20%),
+      linear-gradient(0deg, rgba(62, 15, 24, .55) 0%, rgba(62, 15, 24, 0) 24%),
+      linear-gradient(90deg, #3E0F18 0%, #3E0F18 24%, rgba(62, 15, 24, .9) 36%, rgba(62, 15, 24, .55) 46%, rgba(62, 15, 24, .12) 58%, rgba(62, 15, 24, 0) 70%);
+  }
+}
+/* La foto de portada no muestra el neón del local: se dibuja con CSS (ver .neon) */
+@media (max-width: 900px) {
+  .hero__bg img { object-position: 50% 0%; }   /* img/hero-movil.jpg: la vitrina entera arriba */
+  /* Un poco menos de oscuro arriba para que se vea la vitrina */
+  .hero__bg::after { background: linear-gradient(180deg, rgba(62, 15, 24, .5) 0%, rgba(62, 15, 24, .38) 16%, rgba(62, 15, 24, .78) 40%, rgba(62, 15, 24, .92) 100%); }
+}
+
+/* ---------- Pantalla de carga navideña ----------
+   La nuez del logo y, alrededor, la corona de pino que se arma con el progreso (--p, de 0 a 1):
+   primero el tallo, después las agujas, las bolitas y al final el moño. Cae azúcar impalpable. */
+.preloader { overflow: hidden; }
+.ld { width: min(260px, 64vw); overflow: visible; }
+.ld__nut { fill: var(--latte); transform-origin: 100px 95px; animation: ldNut 2.6s ease-in-out infinite; }
+@keyframes ldNut { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-3px) rotate(-4deg); } }
+.ld__stem { fill: none; stroke: var(--violeta); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - min(1, var(--p, 0) * 1.15)); }
+.ld__n { fill: none; stroke: var(--violeta); stroke-width: 1.05; stroke-linecap: round; transform: scale(clamp(0, calc((var(--p, 0) - var(--t)) * 9), 1)); }
+.ld__b { fill: var(--mocha); transform: scale(clamp(0, calc((var(--p, 0) - var(--t)) * 6), 1)); }
+.ld__bow { color: #7A1F2E; transform: scale(clamp(0, calc((var(--p, 0) - var(--t)) * 7), 1)) rotate(calc((1 - clamp(0, calc((var(--p, 0) - var(--t)) * 7), 1)) * -25deg)); }
+.ld__snow { position: absolute; inset: 0; pointer-events: none; }
+.ld__snow i {
+  position: absolute; top: -12px; left: var(--x); width: var(--s); height: var(--s); border-radius: 50%;
+  background: var(--latte); opacity: var(--o); animation: ldSnow var(--d) linear var(--dl) infinite;
+}
+@keyframes ldSnow { 0% { transform: translate(0, 0); } 50% { transform: translate(14px, 52vh); } 100% { transform: translate(-6px, 106vh); } }
+
+/* Texto, porcentaje y barrita de la pantalla de carga */
+.preloader .preloader__inner { gap: 0; }
+.preloader .ld__txt { margin-top: 18px; }
+.preloader .ld__pct { margin: 6px 0 0; font-size: .95rem; letter-spacing: .08em; }
+.ld__bar { width: min(220px, 56vw); height: 6px; margin-top: 12px; border-radius: 99px; background: rgba(203, 177, 140, .32); overflow: hidden; }
+.ld__bar i {
+  display: block; height: 100%; border-radius: inherit; transform-origin: 0 50%;
+  transform: scaleX(var(--p, 0));
+  background: linear-gradient(90deg, var(--latte), var(--mocha));
+}
+
+/* ---------- Guirnalda navideña colgando sobre la ola del pie (la dibuja js/ui/garland.js) ---------- */
+.footer { padding-top: 150px; }
+.garland {
+  position: absolute; z-index: 1; top: -1px; left: 0; width: 100%; overflow: visible; pointer-events: none;
+  opacity: 0; transform: translateY(-16px); transition: opacity .9s var(--ease), transform 1.2s var(--ease-out);
+}
+.garland.is-on { opacity: 1; transform: none; }
+.garland__bow { color: #D23A33; }
+.garland .lt { animation: garlandTw 2.6s ease-in-out infinite; }
+/* Se desenrolla (garland.js): sin corrimiento general, cada bolita cae y se hamaca al aparecer */
+.garland { transform: none; transition: opacity .25s linear; }
+.garland .gp { transform-box: fill-box; transform-origin: 50% 0; opacity: 0; transform: translateY(-12px) scale(.3);
+  transition: transform .75s cubic-bezier(.34, 1.56, .64, 1), opacity .3s ease; }
+.garland .gp.on { opacity: 1; transform: none; animation: garlandSwing 1.8s ease-out .25s both; }
+.garland .gp--bow { transform-origin: 50% 50%; transform: scale(0) rotate(-30deg); }
+.garland .gp--bow.on { animation: none; }
+@keyframes garlandSwing { 0% { rotate: 0deg; } 22% { rotate: 9deg; } 50% { rotate: -5deg; } 76% { rotate: 2deg; } 100% { rotate: 0deg; } }
+@keyframes garlandTw { 50% { opacity: .35; } }
+@media (max-width: 700px) {
+  .footer { padding-top: 118px; }
+}
+
+/* ---------- Secciones a medida de la pantalla ----------
+   Estándar: en una notebook (1366×643) cada sección se ve entera al tocar su link del menú.
+   Por eso márgenes, títulos y alturas de tarjetas dependen del alto de la ventana (vh). */
+.section { padding-block: clamp(52px, min(8vw, 9vh), 104px); }
+.section__head { margin-bottom: clamp(22px, min(4vw, 5vh), 46px); }
+.section__head h2 { font-size: clamp(1.9rem, min(4vw, 6.6vh), 3.2rem); margin-top: 8px; }
+.quote { padding-block: clamp(72px, min(11vw, 16vh), 150px); }
+/* Al tocar un link del menú, la sección queda justo debajo de la barra (html tiene scroll-padding de 150 px) */
+main > section[id] { scroll-margin-top: -84px; }
+/* La ola de abajo de Desayunos va del mismo crema que Eventos (en vainilla se veía una franja) */
+.wave--bottom { fill: var(--crema); }
+
+@media (min-width: 701px) {
+  .rail { grid-auto-columns: clamp(190px, min(22vw, 36vh), 300px); padding-bottom: 26px; }
+  #antojos { padding-top: clamp(36px, 6vh, 90px); }
+  .feat h3 { font-size: clamp(1.35rem, min(2vw, 3.6vh), 1.7rem); }
+}
+
+/* ---------- Botón "Qué incluye" / "Más info" (sobre fondo oscuro) ---------- */
+.info-toggle {
+  display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px 8px 15px; border-radius: 999px;
+  border: 1px solid rgba(246, 241, 237, .5); background: rgba(246, 241, 237, .1); color: var(--crema);
+  font-size: .78rem; font-weight: 600; letter-spacing: .02em; white-space: nowrap;
+  transition: background var(--t-fast), border-color var(--t-fast);
+}
+.info-toggle:hover { background: rgba(246, 241, 237, .22); border-color: var(--crema); }
+.info-toggle .icon { width: 14px; height: 14px; transition: rotate .4s var(--spring); }
+.is-open .info-toggle .icon { rotate: 45deg; }
+
+/* ---------- Desayunos: la foto ocupa toda la tarjeta; lo que incluye aparece encima ---------- */
+.combo { height: 440px; isolation: isolate; }
+.combo__img { position: absolute; inset: 0; aspect-ratio: auto; height: auto; z-index: -2; }
+.combo::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(62, 15, 24, 0) 40%, rgba(43, 10, 17, .93) 100%); }
+.combo::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: rgba(52, 13, 21, .8); opacity: 0; transition: opacity .45s var(--ease); }
+.combo.is-open::before { opacity: 1; }
+.combo__body { position: absolute; inset: 0; z-index: 2; padding: 18px; gap: 10px; justify-content: flex-end; pointer-events: none; }
+.combo__body button { pointer-events: auto; }
+.combo__n { font-size: .8rem; letter-spacing: .2em; color: var(--crema); transition: opacity .3s; }
+.combo__foot { gap: 10px; }
+.combo__foot b { flex: 1; font-size: 1.2rem; }
+.combo__info {
+  position: absolute; left: 0; right: 0; top: 0; bottom: 70px; padding: 22px 20px 8px; overflow-y: auto; scrollbar-width: thin;
+  opacity: 0; visibility: hidden; transform: translateY(14px);
+  transition: opacity .4s var(--ease), transform .5s var(--ease-out), visibility 0s .5s;
+}
+.combo.is-open .combo__info { opacity: 1; visibility: visible; transform: none; transition-delay: .05s, .05s, 0s; pointer-events: auto; }
+.combo.is-open .combo__n { opacity: 0; }
+.combo__lbl { font-family: var(--f-wide); font-size: .68rem; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--arena); margin-bottom: 10px; }
+.combo__info ul { font-size: .86rem; line-height: 1.5; color: rgba(246, 241, 237, .92); }
+.combo__info li + li { margin-top: 3px; }
+
+/* ---------- Eventos: foto grande y el texto se despliega encima, traslúcido ---------- */
+.party { height: 440px; isolation: isolate; color: var(--crema); }
+.party__img { position: absolute; inset: 0; aspect-ratio: auto; height: auto; z-index: -2; }
+.party__gift { top: 16px; bottom: auto; }
+.party::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(62, 15, 24, 0) 38%, rgba(43, 10, 17, .9) 100%); }
+.party::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: rgba(52, 13, 21, .76); opacity: 0; transition: opacity .45s var(--ease); }
+.party.is-open::before { opacity: 1; }
+.party__body { position: absolute; inset: 0; z-index: 2; justify-content: flex-end; padding: 20px 22px; gap: 12px; overflow: hidden; }
+.party h3 { color: var(--crema); }
+.party h3 em { color: var(--arena); }
+.party__more {
+  /* Va entre el título y los botones: se despliega hacia arriba sin pisar nada */
+  display: flex; flex-direction: column; gap: 10px; max-height: 0; overflow: hidden; opacity: 0; margin-top: -12px;
+  transition: max-height .55s var(--ease-out), opacity .35s var(--ease), margin-top .55s var(--ease-out);
+}
+.party.is-open .party__more { max-height: 420px; opacity: 1; margin-top: 0; overflow-y: auto; scrollbar-width: thin; }
+.party__more { flex: 0 1 auto; min-height: 0; }
+.party h3, .party__actions { flex: none; }
+.party.is-open .party__gift { opacity: 0; }
+.party__gift { transition: opacity .3s; }
+.party__list { gap: 6px; flex: none; }
+.party__list li { font-size: .86rem; }
+.party__more p { color: rgba(246, 241, 237, .92); font-size: .92rem; }
+.party__list { margin: 0; }
+.party__list li { color: rgba(246, 241, 237, .92); }
+.party__list li::before, .party--kids .party__list li::before { border-color: var(--arena); }
+.party__list a { color: var(--crema); text-decoration: underline; text-underline-offset: 3px; }
+.party__actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.party .btn { background: var(--crema); color: var(--espresso); }
+.party .btn:hover { background: var(--arena); }
+
+/* ---------- Cada sección entra en una pantalla de notebook (solo compu) ---------- */
+@media (min-width: 901px) {
+  .section { padding-block: clamp(52px, min(8vw, 9vh), 104px); }
+  .wave { height: clamp(40px, min(6vw, 9vh), 80px); }
+
+  /* Carta */
+  .section--menu .section__head { margin-bottom: clamp(14px, 3vh, 36px); }
+  .menu-tools { margin-bottom: clamp(14px, 2.4vh, 28px); padding: 8px 0; }
+  .cat__head { padding-bottom: 10px; margin-bottom: clamp(14px, 2.4vh, 28px); }
+  .cat__head h3 { font-size: clamp(1.5rem, min(3vw, 5vh), 2.4rem); }
+
+  /* Desayunos: tarjetas tan altas como deje la pantalla; más aire abajo antes de Eventos */
+  .section--dark { padding-top: clamp(60px, 10vh, 140px); padding-bottom: clamp(120px, 20vh, 190px); }
+  .section--dark .section__head { margin-bottom: clamp(18px, 3vh, 46px); }
+  .combos { gap: 16px; }
+  .combo { height: clamp(320px, calc(100vh - 300px), 540px); }
+
+  /* Eventos: la vela sube al margen de arriba y el subtítulo va en una línea */
+  .cumples .section__head { max-width: 900px; margin-bottom: clamp(18px, 3.4vh, 48px); }
+  .cumples .candle { position: absolute; left: 50%; top: -44px; margin: 0 0 0 -7px; height: 38px; scale: 1; }
+  .cumples .section__head h2 { line-height: 1.05; }
+  .cumples .section__head h2 em { font-size: .7em; }
+  .party { height: clamp(290px, calc(100vh - 352px), 560px); }
+  .party__body { padding: 18px 20px; gap: 10px; }
+  .party__more { gap: 6px; }
+  .party__more p { font-size: .84rem; line-height: 1.45; }
+  .party__list { gap: 2px; }
+  .party__list li { font-size: .8rem; }
+  .party .btn { padding: 12px 20px; font-size: .9rem; }
+
+  /* Instagram: texto a la izquierda y las 8 fotos en 4 arriba y 4 abajo a la derecha */
+  #instagram { display: grid; grid-template-columns: minmax(260px, .78fr) 1.7fr; grid-template-rows: auto auto 1fr;
+    column-gap: clamp(28px, 4vw, 64px); align-items: start; }
+  #instagram .section__head { grid-column: 1; text-align: left; margin: 0 0 clamp(16px, 3vh, 28px); max-width: none; }
+  #instagram .section__head .eyebrow::before { display: none; }
+  #instagram .stats { grid-column: 1; justify-content: flex-start; gap: 10px 28px; margin: 0 0 clamp(18px, 3.4vh, 32px); }
+  #instagram .stats li { min-width: 0; text-align: left; }
+  #instagram .stats b { font-size: clamp(1.5rem, min(2.4vw, 4.6vh), 2.3rem); }
+  #instagram .stats span { font-size: .62rem; letter-spacing: .18em; }
+  #instagram .center { grid-column: 1; text-align: left; }
+  #instagram .gallery { grid-column: 2; grid-row: 1 / span 3; align-self: center; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  #instagram .gallery a { aspect-ratio: auto; height: clamp(140px, 27vh, 290px); border-radius: 18px; }
+  #instagram .gallery a:nth-child(4n+2) { translate: 0 10px; }
+  #instagram .gallery a:nth-child(4n+4) { translate: 0 -8px; }
+
+  /* Visitanos */
+  .visit { padding-top: clamp(24px, 6vh, 72px); }
+  .visit__card { padding: clamp(24px, 5vh, 56px) clamp(28px, 4vw, 56px); }
+  .visit__logo { width: clamp(56px, 10vh, 90px); margin-bottom: clamp(10px, 2vh, 22px); }
+  .visit h2 { font-size: clamp(1.8rem, min(3.6vw, 6.4vh), 3rem); }
+  .visit__info { margin: clamp(14px, 2.6vh, 28px) 0 clamp(16px, 3vh, 30px); gap: clamp(6px, 1.2vh, 14px); }
+  .visit__info li { padding-bottom: clamp(6px, 1.2vh, 14px); font-size: .9rem; }
+  .visit__photo { min-height: 0; }
+}
+
+/* ---------- Sello de la dirección: corona navideña con moño y acebo ---------- */
+.visit__sticker {
+  width: clamp(130px, 22vh, 168px); right: 16px; bottom: 14px; padding: 0; background: none; box-shadow: none; border-radius: 50%;
+  rotate: -8deg; filter: drop-shadow(0 10px 18px rgba(43, 10, 17, .35)); transition: scale .4s var(--spring);
+}
+.visit__sticker:hover { scale: 1.06; }
+.visit__sticker svg { width: 100%; height: 100%; overflow: visible; }
+.st-plate { fill: var(--crema); }
+.st-ring { fill: none; stroke: var(--arena); stroke-width: 1; stroke-dasharray: 1.5 3.5; stroke-linecap: round; }
+.st-berries { fill: #C3312A; }
+.st-berries .hl { fill: #fff; opacity: .6; }
+.st-lights circle { fill: #F6D57A; animation: twinkle 1.8s ease-in-out var(--d) infinite alternate; }
+@keyframes twinkle { from { opacity: .35; } to { opacity: 1; filter: drop-shadow(0 0 2px #F6D57A); } }
+.st-top, .st-bottom { font-family: var(--f-wide, inherit); font-size: 8.4px; font-weight: 600; letter-spacing: .24em; fill: var(--espresso); }
+.st-bottom { font-size: 7px; letter-spacing: .4em; fill: var(--mocha); }
+.st-num { font-family: var(--f-serif); font-style: italic; font-size: 31px; font-weight: 600; fill: var(--vino, #7A1F2E); }
+.st-bow { color: #B3242C; }
+@media (max-width: 700px) { .visit__sticker { width: 118px; right: 10px; bottom: 10px; } }
+
+/* ---------- Portada: difuminado solo bordó ----------
+   Antes el mantel blanco y el acrílico se transparentaban por el degradé y quedaban tonos rosados lechosos,
+   y había un brillo crema detrás del texto. Ahora la foto se tiñe de bordó (multiply) en la zona del
+   difuminado: los blancos pasan a bordó en vez de aclararlo. */
+.hero__glow { display: none; }
+.hero__bg::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: multiply; }
+.hero__bg::after { z-index: 2; }
+@media (min-width: 901px) {
+  .hero__bg::before {
+    background: linear-gradient(90deg, #3E0F18 0%, #3E0F18 36%, #5A1B26 44%, #7A3540 52%, #B78A91 62%, #fff 74%);
+  }
+}
+@media (max-width: 900px) {
+  .hero__bg::before {
+    background: linear-gradient(180deg, #fff 0%, #fff 25%, #C29AA0 32%, #6E2A35 40%, #3E0F18 48%, #3E0F18 100%);
+  }
+}

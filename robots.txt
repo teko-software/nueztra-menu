@@ -1,0 +1,3 @@
+# Demo: no indexar hasta la aprobación de Nueztra.
+User-agent: *
+Disallow: /

@@ -1,0 +1,53 @@
+/* =========================================================
+   Tokens de diseño — identidad visual Nueztra Pastelería Artesanal
+   Colores tomados del logo y de sus flyers (ver ../../identidad/identidad-visual.html).
+   Los nombres de variables vienen del motor de Coffee Break: se mantienen para no tocar el resto del CSS.
+   ========================================================= */
+:root {
+  /* Paleta principal */
+  --espresso: #3E0F18;   /* Vino profundo (fondos oscuros) */
+  --mocha: #601824;      /* Vino Nueztra (flyers y moño del logo) */
+  --latte: #CBB18C;      /* Kraft del logo (la nuez) */
+  --grano: #8A9383;      /* Oliva suave (corona de hojas) */
+  --arena: #E9DCC9;      /* Kraft claro */
+  --crema: #F6F1ED;      /* Crema de los flyers */
+
+  /* Acentos (antes, paleta de Sorpresa Break) */
+  --rosa: #601824;
+  --violeta: #586657;    /* Oliva del logo */
+  --vainilla: #FBF7F2;
+
+  /* Derivados */
+  --white: #FFFDFB;
+  --ink-soft: #565152;   /* Grafito del texto "nuez" del logo */
+  --line: rgba(62, 15, 24, .12);
+  --line-strong: rgba(62, 15, 24, .2);
+  --espresso-90: rgba(62, 15, 24, .9);
+
+  /* Tipografías: serif de los flyers (estilo Didone) + sans fina como la del logo + cursiva para acentos */
+  --f-sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-wide: "Jost", var(--f-sans);
+  --f-serif: "Playfair Display", Georgia, serif;
+  --f-fun: "Allura", "Playfair Display", cursive;
+
+  /* Forma y profundidad */
+  --radius-sm: 14px;
+  --radius: 22px;
+  --radius-lg: 32px;
+  --shadow-sm: 0 8px 24px -12px rgba(62, 15, 24, .3);
+  --shadow: 0 18px 50px -18px rgba(62, 15, 24, .38);
+  --shadow-lg: 0 40px 80px -24px rgba(62, 15, 24, .5);
+
+  /* Movimiento */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+  --t-fast: .25s;
+  --t: .45s;
+  --t-slow: .9s;
+
+  /* Layout */
+  --container: 1280px;
+  --gutter: clamp(16px, 4vw, 56px);
+  --nav-h: 74px;
+}
